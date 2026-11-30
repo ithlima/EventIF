@@ -2,64 +2,90 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: page('Criar conta', ~{::#conteudo-pagina})}">
 <body>
-<div id="conteudo-pagina" class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-5">
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <h1 class="h3 mb-2">Criar conta de Participante</h1>
-                    <p class="text-muted small mb-4">
-                        Preencha seus dados para participar das atividades e emitir certificados.
-                    </p>
-
-                    <form th:action="@{/cadastro}" th:object="${cadastroForm}" method="post" novalidate>
-                        <div class="mb-3">
-                            <label for="nome" class="form-label">Nome completo</label>
-                            <input type="text" id="nome" th:field="*{nome}"
-                                   class="form-control"
-                                   autocomplete="name"
-                                   th:classappend="${#fields.hasErrors('nome')} ? ' is-invalid'"
-                                   placeholder="Seu nome completo" required>
-                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">
-                                Nome inválido
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="email" class="form-label">E-mail</label>
-                            <input type="email" id="email" th:field="*{email}"
-                                   class="form-control"
-                                   autocomplete="email"
-                                   th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
-                                   placeholder="seu.email@eventif.edu.br" required>
-                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
-                                E-mail inválido
-                            </div>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="senha" class="form-label">Senha</label>
-                            <input type="password" id="senha" th:field="*{senha}"
-                                   class="form-control"
-                                   autocomplete="new-password"
-                                   th:classappend="${#fields.hasErrors('senha')} ? ' is-invalid'"
-                                   placeholder="Mínimo de 6 caracteres" required>
-                            <div class="invalid-feedback" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}">
-                                Senha inválida
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-eventif w-100">Cadastrar</button>
-                    </form>
-
-                    <hr class="my-4">
-                    <p class="text-center mb-0 small">
-                        Já possui conta?
-                        <a th:href="@{/login}" class="fw-semibold">Entrar agora</a>
-                    </p>
-                </div>
+<div id="conteudo-pagina" class="ev-container ev-main-content">
+    <div class="ev-auth-layout">
+        <aside class="ev-auth-aside">
+            <span class="ev-auth-mark" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </span>
+            <div class="ev-eyebrow">IFCE · CAMPUS FORTALEZA</div>
+            <h1>Faça parte da<br/>comunidade acadêmica.</h1>
+            <p>Crie sua conta de participante para se inscrever em palestras, oficinas e minicursos.</p>
+            <div class="ev-auth-aside-foot">
+                <span>CADASTRO</span>
+                <span class="ev-aside-rule" aria-hidden="true"></span>
+                <span>EVENTIF</span>
             </div>
-        </div>
+        </aside>
+
+        <section class="ev-auth-card">
+            <nav class="ev-auth-tabs" aria-label="Alternar entre login e cadastro">
+                <a th:href="@{/login}">Entrar</a>
+                <a class="active" th:href="@{/cadastro}">Criar conta</a>
+            </nav>
+
+            <div class="ev-eyebrow">NOVA CONTA</div>
+            <h2>Criar conta de Participante</h2>
+            <p class="ev-auth-subtitle">Preencha seus dados para participar das atividades e emitir certificados.</p>
+
+            <form th:action="@{/cadastro}" th:object="${cadastroForm}" method="post" novalidate>
+                <div class="mb-3">
+                    <label for="nome" class="ev-field-label">Nome completo</label>
+                    <div class="ev-input-wrap" th:classappend="${#fields.hasErrors('nome')} ? ' is-invalid'">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="nome" th:field="*{nome}" autocomplete="name"
+                               placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">
+                        Nome inválido
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="ev-field-label">E-mail</label>
+                    <div class="ev-input-wrap" th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        <input type="email" id="email" th:field="*{email}" autocomplete="email"
+                               placeholder="seu.email@eventif.edu.br" required>
+                    </div>
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+                        E-mail inválido
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="senha" class="ev-field-label">Senha</label>
+                    <div class="ev-input-wrap" th:classappend="${#fields.hasErrors('senha')} ? ' is-invalid'">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" id="senha" th:field="*{senha}" autocomplete="new-password"
+                               placeholder="Mínimo de 6 caracteres" required>
+                    </div>
+                    <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}">
+                        Senha inválida
+                    </div>
+                </div>
+
+                <button type="submit" class="ev-btn primary w-full">
+                    <span>Cadastrar</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+
+            <p class="ev-auth-bottom mb-0">
+                Já possui conta?
+                <a th:href="@{/login}">Entrar agora</a>
+            </p>
+        </section>
     </div>
 </div>
 </body>

@@ -2,24 +2,38 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: page('Minhas Inscrições', ~{::#conteudo-pagina})}">
 <body>
-<div id="conteudo-pagina" class="container py-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<div id="conteudo-pagina" class="ev-container ev-main-content">
+    <div class="ev-section-title">
         <div>
-            <h1 class="h2 mb-1">Minhas Inscrições</h1>
-            <p class="text-muted small mb-0">Acompanhe suas atividades confirmadas, presenças e certificados liberados.</p>
+            <div class="ev-eyebrow">ÁREA DO PARTICIPANTE</div>
+            <h1>Minhas inscrições</h1>
+            <p>Acompanhe suas atividades confirmadas, presenças, lista de espera e certificados liberados.</p>
         </div>
-        <a th:href="@{/}" class="btn btn-outline-eventif btn-sm">Explorar eventos</a>
+        <a th:href="@{/}" class="ev-btn outline">
+            <span>Explorar eventos</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+        </a>
     </div>
 
-    <div th:if="${#lists.isEmpty(inscricoes) and #lists.isEmpty(listaEspera)}" class="eventif-empty-state shadow-sm">
-        <h2 class="h5 mb-2">Nenhuma inscrição realizada</h2>
-        <p class="text-muted small mb-3">Você ainda não se inscreveu em nenhuma atividade.</p>
-        <a th:href="@{/}" class="btn btn-eventif btn-sm">Ver eventos publicados</a>
+    <div th:if="${#lists.isEmpty(inscricoes) and #lists.isEmpty(listaEspera)}" class="ev-empty-state">
+        <h2>Nenhuma inscrição realizada</h2>
+        <p>Você ainda não se inscreveu em nenhuma atividade.</p>
+        <a th:href="@{/}" class="ev-btn primary">Ver eventos publicados</a>
     </div>
 
-    <div th:if="${!#lists.isEmpty(inscricoes)}" class="card shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+    <section th:if="${!#lists.isEmpty(inscricoes)}" class="ev-panel">
+        <div class="ev-panel-heading">
+            <div>
+                <h2>Inscrições confirmadas</h2>
+                <p>Gerencie suas participações antes do início ou baixe seus certificados.</p>
+            </div>
+            <span class="ev-pill green" th:text="${#lists.size(inscricoes)} + ' confirmada(s)'">0 confirmada(s)</span>
+        </div>
+
+        <div class="ev-table-wrap">
+            <table class="ev-table">
                 <thead>
                 <tr>
                     <th>Evento</th>
@@ -33,62 +47,73 @@
                 <tbody>
                 <tr th:each="item : ${inscricoes}">
                     <td>
-                        <a class="fw-semibold text-decoration-none"
+                        <a class="ev-table-link"
                            th:href="@{/eventos/{id}(id=${item.eventoId})}"
                            th:text="${item.eventoTitulo}">Evento</a>
-                        <div class="small text-muted" th:text="${item.eventoStatus.descricao}">Publicado</div>
+                        <div class="mt-1">
+                            <span class="ev-pill"
+                                  th:classappend="${item.eventoStatus.name() == 'PUBLICADO'} ? ' tag' : ' gray'"
+                                  th:text="${item.eventoStatus.descricao}">Publicado</span>
+                        </div>
                     </td>
                     <td>
-                        <div class="fw-semibold" th:text="${item.atividadeTitulo}">Atividade</div>
-                        <div class="small text-muted" th:text="${item.atividadeTipo.descricao}">Palestra</div>
+                        <strong th:text="${item.atividadeTitulo}">Atividade</strong>
+                        <small class="ev-cell-sub" th:text="${item.atividadeTipo.descricao}">Palestra</small>
                     </td>
-                    <td class="small">
+                    <td>
                         <div th:text="${#temporals.format(item.inicio, 'dd/MM/yyyy HH:mm')}">01/12/2026 09:00</div>
-                        <div class="text-muted" th:text="'até ' + ${#temporals.format(item.fim, 'dd/MM/yyyy HH:mm')}">até 01/12/2026 11:00</div>
+                        <small class="ev-cell-sub" th:text="'até ' + ${#temporals.format(item.fim, 'dd/MM/yyyy HH:mm')}">até 01/12/2026 11:00</small>
                     </td>
                     <td th:text="${item.cargaHorariaFormatada} + 'h'">2h</td>
                     <td>
-                        <span th:if="${item.presente}" class="badge bg-success">Presença confirmada</span>
+                        <span th:if="${item.presente}" class="ev-pill green">Presença confirmada</span>
                         <span th:if="${!item.presente and item.eventoStatus.name() == 'ENCERRADO'}"
-                              class="badge bg-secondary">Ausente</span>
+                              class="ev-pill gray">Ausente</span>
                         <span th:if="${!item.presente and item.eventoStatus.name() != 'ENCERRADO'}"
-                              class="badge bg-warning text-dark">Aguardando registro</span>
+                              class="ev-pill amber">Aguardando registro</span>
                     </td>
                     <td class="text-end">
-                        <div class="d-inline-flex flex-wrap justify-content-end gap-2 align-items-center">
+                        <div class="ev-row-actions">
                             <a th:if="${item.certificadoDisponivel}"
                                th:href="@{/certificados/eventos/{id}(id=${item.eventoId})}"
-                               class="btn btn-outline-eventif btn-sm">
+                               class="ev-btn tiny outline">
                                 Emitir certificado
                             </a>
                             <a th:if="${item.certificadoDisponivel}"
                                th:href="@{/certificados/eventos/{id}/pdf(id=${item.eventoId})}"
-                               class="btn btn-eventif btn-sm">
-                                Baixar PDF
+                               class="ev-btn tiny primary">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                                </svg>
+                                <span>Baixar PDF</span>
                             </a>
 
                             <form th:if="${item.cancelavel}"
                                   th:action="@{/inscricoes/{id}/cancelar(id=${item.inscricaoId})}"
                                   method="post" class="d-inline">
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Cancelar</button>
+                                <button type="submit" class="ev-btn tiny danger">Cancelar</button>
                             </form>
 
-                            <span th:if="${!item.cancelavel}" class="small text-muted">Prazo encerrado</span>
+                            <span th:if="${!item.cancelavel}" class="ev-cell-sub m-0">Prazo encerrado</span>
                         </div>
                     </td>
                 </tr>
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 
-    <div th:if="${!#lists.isEmpty(listaEspera)}" class="card shadow-sm mt-4">
-        <div class="card-header py-3 d-flex justify-content-between align-items-center">
-            <h2 class="h5 mb-0">Minha Lista de Espera</h2>
-            <span class="small text-muted">Promoção automática por ordem de chegada em caso de desistência</span>
+    <section th:if="${!#lists.isEmpty(listaEspera)}" class="ev-panel">
+        <div class="ev-panel-heading">
+            <div>
+                <h2>Minha lista de espera</h2>
+                <p>Promoção automática por ordem de chegada em caso de desistência.</p>
+            </div>
+            <span class="ev-pill blue" th:text="${#lists.size(listaEspera)} + ' na fila'">0 na fila</span>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+
+        <div class="ev-table-wrap">
+            <table class="ev-table">
                 <thead>
                 <tr>
                     <th>Posição</th>
@@ -102,33 +127,33 @@
                 <tbody>
                 <tr th:each="espera : ${listaEspera}">
                     <td>
-                        <span class="badge bg-info text-dark" th:text="'#' + ${espera.posicaoFila}">#1</span>
+                        <span class="ev-queue-number" th:text="'#' + ${espera.posicaoFila}">#1</span>
                     </td>
                     <td>
-                        <a class="fw-semibold text-decoration-none"
+                        <a class="ev-table-link"
                            th:href="@{/eventos/{id}(id=${espera.eventoId})}"
                            th:text="${espera.eventoTitulo}">Evento</a>
                     </td>
                     <td>
-                        <div class="fw-semibold" th:text="${espera.atividadeTitulo}">Atividade</div>
-                        <div class="small text-muted" th:text="${espera.atividadeTipo.descricao}">Oficina</div>
+                        <strong th:text="${espera.atividadeTitulo}">Atividade</strong>
+                        <small class="ev-cell-sub" th:text="${espera.atividadeTipo.descricao}">Oficina</small>
                     </td>
-                    <td class="small">
+                    <td>
                         <div th:text="${#temporals.format(espera.inicio, 'dd/MM/yyyy HH:mm')}">01/12/2026 09:00</div>
-                        <div class="text-muted" th:text="'até ' + ${#temporals.format(espera.fim, 'dd/MM/yyyy HH:mm')}">até 01/12/2026 11:00</div>
+                        <small class="ev-cell-sub" th:text="'até ' + ${#temporals.format(espera.fim, 'dd/MM/yyyy HH:mm')}">até 01/12/2026 11:00</small>
                     </td>
                     <td th:text="${espera.cargaHorariaFormatada} + 'h'">2h</td>
                     <td class="text-end">
                         <form th:action="@{/inscricoes/espera/{id}/cancelar(id=${espera.listaEsperaId})}"
                               method="post" class="d-inline">
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Sair da fila</button>
+                            <button type="submit" class="ev-btn tiny danger">Sair da fila</button>
                         </form>
                     </td>
                 </tr>
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 </div>
 </body>
 </html>

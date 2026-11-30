@@ -2,69 +2,95 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: page('Certificado — ' + ${certificado.eventoTitulo}, ~{::#conteudo-pagina})}">
 <body>
-<div id="conteudo-pagina" class="container py-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 no-print">
-        <a th:href="@{/inscricoes}" class="btn btn-outline-secondary btn-sm">Voltar para Minhas inscrições</a>
-        <div class="d-flex flex-wrap gap-2">
+<div id="conteudo-pagina" class="ev-container ev-main-content">
+    <div class="ev-cert-actions no-print">
+        <a th:href="@{/inscricoes}" class="ev-back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span>Voltar para Minhas inscrições</span>
+        </a>
+        <div class="ev-cert-actions-group">
             <a th:href="@{/certificados/eventos/{id}/pdf(id=${certificado.eventoId})}"
-               class="btn btn-outline-eventif btn-sm">Baixar PDF</a>
-            <button type="button" class="btn btn-eventif btn-sm" onclick="window.print()">Imprimir certificado</button>
+               class="ev-btn outline">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                <span>Baixar PDF</span>
+            </a>
+            <button type="button" class="ev-btn primary" onclick="window.print()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>
+                </svg>
+                <span>Imprimir certificado</span>
+            </button>
         </div>
     </div>
 
-    <article class="certificado-box shadow-sm">
-        <div class="text-center mb-4">
-            <span class="certificado-selo mb-3">Instituto Federal de Educação, Ciência e Tecnologia — EventIF</span>
-            <h1 class="h2 fw-bold text-success mb-0">Certificado de Participação</h1>
-        </div>
+    <article class="certificate certificado-box">
+        <div class="ev-cert-inner">
+            <div class="ev-cert-seal" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>
+                </svg>
+            </div>
+            <div class="ev-cert-overline">Instituto Federal de Educação, Ciência e Tecnologia · EventIF</div>
+            <div class="ev-cert-rule" aria-hidden="true"></div>
+            <h1>Certificado de Participação</h1>
+            <p class="ev-cert-intro">Certificamos que</p>
+            <h2 th:text="${certificado.participanteNome}">Participante</h2>
 
-        <p class="certificado-texto text-center mb-4">
-            Certificamos que <strong th:text="${certificado.participanteNome}">Participante</strong>
-            participou do evento <strong th:text="${certificado.eventoTitulo}">Evento Acadêmico</strong>,
-            realizado em <span th:text="${certificado.eventoLocal}">Campus Fortaleza</span>,
-            no período de
-            <span th:text="${#temporals.format(certificado.eventoDataInicio, 'dd/MM/yyyy')}">01/12/2026</span>
-            a
-            <span th:text="${#temporals.format(certificado.eventoDataFim, 'dd/MM/yyyy')}">03/12/2026</span>,
-            perfazendo a carga horária total de
-            <strong><span th:text="${certificado.cargaHorariaTotalFormatada}">4</span> horas</strong>
-            nas atividades abaixo com presença confirmada:
-        </p>
+            <p class="ev-cert-copy">
+                participou do evento <strong th:text="${certificado.eventoTitulo}">Evento Acadêmico</strong>,
+                realizado em <span th:text="${certificado.eventoLocal}">Campus Fortaleza</span>,
+                no período de
+                <span th:text="${#temporals.format(certificado.eventoDataInicio, 'dd/MM/yyyy')}">01/12/2026</span>
+                a
+                <span th:text="${#temporals.format(certificado.eventoDataFim, 'dd/MM/yyyy')}">03/12/2026</span>,
+                perfazendo a carga horária total de
+                <strong><span th:text="${certificado.cargaHorariaTotalFormatada}">4</span> horas</strong>
+                nas atividades abaixo com presença confirmada:
+            </p>
 
-        <div class="table-responsive mb-4">
-            <table class="table table-bordered align-middle mb-0">
-                <thead>
-                <tr>
-                    <th>Atividade</th>
-                    <th>Tipo</th>
-                    <th>Horário</th>
-                    <th class="text-end">Carga horária</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="atv : ${certificado.atividadesPresentes}">
-                    <td class="fw-semibold" th:text="${atv.titulo}">Atividade</td>
-                    <td th:text="${atv.tipo.descricao}">Minicurso</td>
-                    <td class="small">
-                        <span th:text="${#temporals.format(atv.inicio, 'dd/MM/yyyy HH:mm')}">01/12/2026 08:00</span>
-                        a
-                        <span th:text="${#temporals.format(atv.fim, 'dd/MM/yyyy HH:mm')}">01/12/2026 12:00</span>
-                    </td>
-                    <td class="text-end" th:text="${atv.cargaHorariaFormatada} + 'h'">4h</td>
-                </tr>
-                </tbody>
-                <tfoot>
-                <tr class="table-light fw-bold">
-                    <td colspan="3" class="text-end">Carga horária total certificada:</td>
-                    <td class="text-end" th:text="${certificado.cargaHorariaTotalFormatada} + 'h'">4h</td>
-                </tr>
-                </tfoot>
-            </table>
-        </div>
+            <div class="ev-cert-table-wrap">
+                <table class="ev-cert-table">
+                    <thead>
+                    <tr>
+                        <th>Atividade</th>
+                        <th>Tipo</th>
+                        <th>Horário</th>
+                        <th class="text-end">Carga horária</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="atv : ${certificado.atividadesPresentes}">
+                        <td class="fw-semibold" th:text="${atv.titulo}">Atividade</td>
+                        <td th:text="${atv.tipo.descricao}">Minicurso</td>
+                        <td>
+                            <span th:text="${#temporals.format(atv.inicio, 'dd/MM/yyyy HH:mm')}">01/12/2026 08:00</span>
+                            a
+                            <span th:text="${#temporals.format(atv.fim, 'dd/MM/yyyy HH:mm')}">01/12/2026 12:00</span>
+                        </td>
+                        <td class="text-end" th:text="${atv.cargaHorariaFormatada} + 'h'">4h</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-2 pt-3 border-top small text-muted">
-            <span>Documento gerado dinamicamente pelo sistema EventIF</span>
-            <span th:text="${certificado.participanteEmail}">participante@eventif.edu.br</span>
+            <div class="ev-cert-total">
+                Carga horária total certificada:
+                <b th:text="${certificado.cargaHorariaTotalFormatada} + 'h'">4h</b>
+            </div>
+
+            <div class="ev-cert-sign">
+                <span></span>
+                Coordenação de Extensão · IFCE Campus Fortaleza
+            </div>
+
+            <div class="ev-cert-footer">
+                <span>Documento gerado dinamicamente pelo sistema EventIF</span>
+                <span th:text="${certificado.participanteEmail}">participante@eventif.edu.br</span>
+            </div>
         </div>
     </article>
 </div>

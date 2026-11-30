@@ -15,43 +15,52 @@
    href="#conteudo-principal">Ir para o conteúdo principal</a>
 
 <header th:fragment="header" class="no-print">
-    <nav th:fragment="menu" class="navbar navbar-expand-lg navbar-dark eventif-navbar shadow-sm" aria-label="Navegação principal">
-        <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" th:href="@{/}">
-                <span>EventIF</span>
+    <nav th:fragment="menu" class="navbar navbar-expand-lg navbar-light ev-navbar" aria-label="Navegação principal">
+        <div class="ev-container d-flex flex-wrap align-items-center justify-content-between">
+            <a class="ev-brand" th:href="@{/}" aria-label="EventIF, início">
+                <span class="ev-brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+                    </svg>
+                </span>
+                <span>event<span class="ev-brand-if">IF</span></span>
             </a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
                     aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegação">
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="menuPrincipal">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/}">Eventos</a>
+                        <a class="ev-nav-link" th:href="@{/}">Eventos</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('PARTICIPANTE')">
-                        <a class="nav-link" th:href="@{/inscricoes}">Minhas inscrições</a>
+                        <a class="ev-nav-link" th:href="@{/inscricoes}">Minhas inscrições</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('ORGANIZADOR')">
-                        <a class="nav-link" th:href="@{/organizador/eventos}">Meus eventos</a>
+                        <a class="ev-nav-link" th:href="@{/organizador/eventos}">Meus eventos</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                        <a class="nav-link" th:href="@{/admin/categorias}">Categorias</a>
+                        <a class="ev-nav-link" th:href="@{/admin/categorias}">Categorias</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                        <a class="nav-link" th:href="@{/admin/usuarios}">Usuários</a>
+                        <a class="ev-nav-link" th:href="@{/admin/usuarios}">Usuários</a>
                     </li>
                 </ul>
 
-                <div class="d-flex flex-wrap align-items-center gap-2 pt-2 pt-lg-0">
-                    <div sec:authorize="isAnonymous()" class="d-flex gap-2">
-                        <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Entrar</a>
-                        <a class="btn btn-light btn-sm text-success fw-semibold" th:href="@{/cadastro}">Criar conta</a>
+                <div class="ev-nav-account pt-2 pt-lg-0">
+                    <div sec:authorize="isAnonymous()" class="d-flex flex-wrap gap-2">
+                        <a class="ev-btn outline" th:href="@{/login}">Entrar</a>
+                        <a class="ev-btn primary" th:href="@{/cadastro}">Criar conta</a>
                     </div>
-                    <div sec:authorize="isAuthenticated()" class="d-flex flex-wrap align-items-center gap-2 text-white">
-                        <span class="small text-white fw-medium" sec:authentication="name">usuario@eventif.edu.br</span>
+                    <div sec:authorize="isAuthenticated()" class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="ev-avatar" aria-hidden="true"
+                              th:text="${#authentication != null and #authentication.name != null and #strings.length(#authentication.name) >= 2 ? #strings.toUpperCase(#strings.substring(#authentication.name, 0, 2)) : 'IF'}">IF</span>
+                        <span class="ev-account-email" sec:authentication="name">usuario@eventif.edu.br</span>
                         <form th:action="@{/logout}" method="post" class="d-inline m-0">
-                            <button type="submit" class="btn btn-outline-light btn-sm">Sair</button>
+                            <button type="submit" class="ev-signout">Sair</button>
                         </form>
                     </div>
                 </div>
@@ -60,12 +69,18 @@
     </nav>
 </header>
 
-<div th:fragment="alerts" class="container mt-3 no-print">
-    <div th:if="${mensagemSucesso}" class="alert alert-success alert-dismissible fade show shadow-sm mb-0" role="alert">
+<div th:fragment="alerts" class="ev-container mt-3 no-print">
+    <div th:if="${mensagemSucesso}" class="ev-flash success alert alert-dismissible fade show mb-0" role="alert">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"/>
+        </svg>
         <span th:text="${mensagemSucesso}">Operação realizada com sucesso.</span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
     </div>
-    <div th:if="${mensagemErro}" class="alert alert-danger alert-dismissible fade show shadow-sm mt-2 mb-0" role="alert">
+    <div th:if="${mensagemErro}" class="ev-flash danger alert alert-dismissible fade show mt-2 mb-0" role="alert">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+        </svg>
         <span th:text="${mensagemErro}">Não foi possível concluir a operação.</span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
     </div>
@@ -75,10 +90,13 @@
     <th:block th:replace="${conteudo}"></th:block>
 </main>
 
-<footer th:fragment="footer" class="eventif-footer mt-auto py-3 no-print">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
-        <span>EventIF — Sistema de Gestão de Eventos Acadêmicos</span>
-        <span>IFCE Campus Fortaleza</span>
+<footer th:fragment="footer" class="ev-footer mt-auto py-3 no-print">
+    <div class="ev-container d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="ev-footer-brand">event<span>IF</span></span>
+            <span>— Sistema de Gestão de Eventos Acadêmicos</span>
+        </div>
+        <span>IFCE Campus Fortaleza · 2026</span>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </footer>

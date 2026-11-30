@@ -2,46 +2,54 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: page('Inscritos e Presença — ' + ${atividade.titulo}, ~{::#conteudo-pagina})}">
 <body>
-<div id="conteudo-pagina" class="container py-4">
-    <div class="mb-3">
-        <a th:href="@{/organizador/eventos/{eId}/atividades(eId=${evento.id})}"
-           class="btn btn-outline-secondary btn-sm">Voltar para atividades</a>
-    </div>
+<div id="conteudo-pagina" class="ev-container ev-main-content">
+    <a th:href="@{/organizador/eventos/{eId}/atividades(eId=${evento.id})}" class="ev-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span>Voltar para atividades</span>
+    </a>
 
-    <section class="card shadow-sm mb-4">
-        <div class="card-body">
-            <h1 class="h3 mb-3" th:text="${atividade.titulo}">Atividade</h1>
-            <div class="eventif-meta-grid">
-                <div>
-                    <span class="eventif-meta-label">Evento</span>
-                    <span class="eventif-meta-value" th:text="${evento.titulo}">Evento</span>
-                </div>
-                <div>
-                    <span class="eventif-meta-label">Tipo</span>
-                    <span class="eventif-meta-value" th:text="${atividade.tipo.descricao}">Palestra</span>
-                </div>
-                <div>
-                    <span class="eventif-meta-label">Ocupação</span>
-                    <span class="eventif-meta-value" th:text="${atividade.inscritos} + '/' + ${atividade.vagas}">0/30</span>
-                </div>
+    <section class="ev-event-summary">
+        <div>
+            <div class="ev-eyebrow">DIÁRIO DE FREQUÊNCIA</div>
+            <h1 th:text="${atividade.titulo}">Atividade</h1>
+            <div class="ev-summary-meta">
+                <span th:text="${evento.titulo}">Evento</span>
+                <span class="ev-pill tag" th:text="${atividade.tipo.descricao}">Palestra</span>
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Ocupação <strong th:text="${atividade.inscritos} + '/' + ${atividade.vagas}">0/30</strong></span>
+                </span>
             </div>
         </div>
+        <span class="ev-pill green" th:text="${evento.status.descricao}">Publicado</span>
     </section>
 
-    <div th:if="${#lists.isEmpty(inscritos)}" class="eventif-empty-state shadow-sm">
-        <h2 class="h5 mb-2">Nenhum inscrito registrado</h2>
-        <p class="text-muted small mb-0">Nenhum participante se inscreveu nesta atividade até o momento.</p>
+    <div th:if="${#lists.isEmpty(inscritos)}" class="ev-empty-state">
+        <h2>Nenhum inscrito registrado</h2>
+        <p class="mb-0">Nenhum participante se inscreveu nesta atividade até o momento.</p>
     </div>
 
     <form th:if="${!#lists.isEmpty(inscritos)}"
           th:action="@{/organizador/eventos/{eId}/atividades/{aId}/inscritos(eId=${evento.id}, aId=${atividade.id})}"
           method="post"
-          class="card shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+          class="ev-panel">
+        <div class="ev-panel-heading">
+            <div>
+                <h2>Lista de participantes</h2>
+                <p>Marque a presença dos participantes que compareceram à atividade.</p>
+            </div>
+            <span class="ev-pill tag" th:text="${#lists.size(inscritos)} + ' inscrito(s)'">0 inscrito(s)</span>
+        </div>
+
+        <div class="ev-table-wrap">
+            <table class="ev-table">
                 <thead>
                 <tr>
-                    <th style="width: 90px;">Presente</th>
+                    <th style="width: 96px;">Presente</th>
                     <th>Participante</th>
                     <th>E-mail</th>
                     <th>Data da inscrição</th>
@@ -66,17 +74,23 @@
                                th:text="${insc.usuarioNome}">Participante</label>
                     </td>
                     <td th:text="${insc.usuarioEmail}">participante@eventif.edu.br</td>
-                    <td class="small" th:text="${#temporals.format(insc.dataHoraInscricao, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</td>
+                    <td th:text="${#temporals.format(insc.dataHoraInscricao, 'dd/MM/yyyy HH:mm')}">01/12/2026 10:00</td>
                     <td>
-                        <span th:if="${insc.presente}" class="badge bg-success">Presente</span>
-                        <span th:if="${!insc.presente}" class="badge bg-secondary">Não confirmado</span>
+                        <span th:if="${insc.presente}" class="ev-pill green">Presente</span>
+                        <span th:if="${!insc.presente}" class="ev-pill gray">Não confirmado</span>
                     </td>
                 </tr>
                 </tbody>
             </table>
         </div>
-        <div class="card-footer bg-white d-flex justify-content-end py-3">
-            <button type="submit" class="btn btn-eventif">Salvar presenças</button>
+
+        <div class="ev-form-actions right">
+            <button type="submit" class="ev-btn primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <span>Salvar presenças</span>
+            </button>
         </div>
     </form>
 </div>

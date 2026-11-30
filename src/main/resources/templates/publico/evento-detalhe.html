@@ -2,59 +2,97 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       th:replace="~{fragments/layout :: page(${evento.titulo}, ~{::#conteudo-pagina})}">
 <body>
-<div id="conteudo-pagina" class="container py-4">
-    <div class="mb-3">
-        <a th:href="@{/}" class="btn btn-outline-secondary btn-sm">Voltar para eventos</a>
-    </div>
+<div id="conteudo-pagina" class="ev-container ev-main-content">
+    <a th:href="@{/}" class="ev-back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span>Voltar para eventos</span>
+    </a>
 
-    <section class="card shadow-sm mb-4">
-        <div class="card-body p-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <span class="badge eventif-badge-categoria" th:text="${evento.categoriaNome}">Categoria</span>
-                <span class="badge"
-                      th:classappend="${evento.status.name() == 'PUBLICADO'} ? 'bg-success' : 'bg-secondary'"
-                      th:text="${evento.status.descricao}">Publicado</span>
-            </div>
+    <section class="ev-detail-card">
+        <div class="ev-badge-row">
+            <span class="ev-pill tag" th:text="${evento.categoriaNome}">Categoria</span>
+            <span class="ev-pill"
+                  th:classappend="${evento.status.name() == 'PUBLICADO'} ? ' green' : ' gray'"
+                  th:text="${evento.status.descricao}">Publicado</span>
+        </div>
 
-            <h1 class="h2 mb-3" th:text="${evento.titulo}">Título do Evento</h1>
-            <p class="text-secondary mb-4" style="max-width: 75ch; white-space: pre-line;" th:text="${evento.descricao}">
-                Descrição completa.
-            </p>
+        <h1 th:text="${evento.titulo}">Título do Evento</h1>
+        <p class="ev-detail-description" th:text="${evento.descricao}">
+            Descrição completa.
+        </p>
 
-            <div class="eventif-meta-grid">
+        <div class="ev-detail-meta">
+            <div class="ev-detail-meta-item">
+                <span class="ev-meta-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+                    </svg>
+                </span>
                 <div>
-                    <span class="eventif-meta-label">Período do evento</span>
-                    <span class="eventif-meta-value">
+                    <small>Período do evento</small>
+                    <strong>
                         <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">01/12/2026</span>
                         <span th:if="${evento.dataFim != evento.dataInicio}">
                             a <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">03/12/2026</span>
                         </span>
-                    </span>
+                    </strong>
                 </div>
+            </div>
+
+            <div class="ev-detail-meta-item">
+                <span class="ev-meta-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </span>
                 <div>
-                    <span class="eventif-meta-label">Local</span>
-                    <span class="eventif-meta-value" th:text="${evento.local}">Auditório</span>
+                    <small>Local</small>
+                    <strong th:text="${evento.local}">Auditório Central</strong>
                 </div>
+            </div>
+
+            <div class="ev-detail-meta-item">
+                <span class="ev-meta-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </span>
                 <div>
-                    <span class="eventif-meta-label">Organização</span>
-                    <span class="eventif-meta-value" th:text="${evento.organizadorNome}">Organizador</span>
+                    <small>Organização</small>
+                    <strong th:text="${evento.organizadorNome}">Organizador</strong>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="card shadow-sm">
-        <div class="card-header py-3 d-flex justify-content-between align-items-center">
-            <h2 class="h5 mb-0">Programação e Atividades</h2>
-            <span class="small text-muted" th:text="${#lists.size(evento.atividades)} + ' atividade(s)'">0 atividade(s)</span>
+    <section class="ev-panel">
+        <div class="ev-panel-heading">
+            <div>
+                <div class="ev-eyebrow">PROGRAMAÇÃO</div>
+                <h2>
+                    Programação e Atividades
+                    <span class="ev-count" th:text="${#lists.size(evento.atividades)}">0</span>
+                </h2>
+            </div>
+            <span class="ev-schedule-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}">01/12/2026</span>
+                <span th:if="${evento.dataFim != evento.dataInicio}"
+                      th:text="'a ' + ${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}">a 03/12/2026</span>
+            </span>
         </div>
 
-        <div class="card-body" th:if="${#lists.isEmpty(evento.atividades)}">
-            <p class="text-muted mb-0">Nenhuma atividade cadastrada para este evento até o momento.</p>
+        <div class="ev-empty-state" th:if="${#lists.isEmpty(evento.atividades)}">
+            <h2>Nenhuma atividade cadastrada</h2>
+            <p class="mb-0">Nenhuma atividade foi publicada para este evento até o momento.</p>
         </div>
 
-        <div class="table-responsive" th:if="${!#lists.isEmpty(evento.atividades)}">
-            <table class="table table-hover align-middle mb-0">
+        <div class="ev-table-wrap" th:if="${!#lists.isEmpty(evento.atividades)}">
+            <table class="ev-table">
                 <thead>
                 <tr>
                     <th>Atividade</th>
@@ -68,61 +106,71 @@
                 </thead>
                 <tbody>
                 <tr th:each="atv : ${evento.atividades}">
-                    <td class="fw-semibold" th:text="${atv.titulo}">Título da Atividade</td>
-                    <td><span class="badge text-bg-light border" th:text="${atv.tipo.descricao}">Palestra</span></td>
+                    <td><strong th:text="${atv.titulo}">Título da Atividade</strong></td>
+                    <td><span class="ev-pill tag" th:text="${atv.tipo.descricao}">Palestra</span></td>
                     <td th:text="${atv.ministrante}">Ministrante</td>
-                    <td class="small">
+                    <td>
                         <div th:text="${#temporals.format(atv.inicio, 'dd/MM/yyyy HH:mm')}">01/12/2026 09:00</div>
-                        <div class="text-muted" th:text="'até ' + ${#temporals.format(atv.fim, 'dd/MM/yyyy HH:mm')}">até 01/12/2026 11:00</div>
+                        <small class="ev-cell-sub" th:text="'até ' + ${#temporals.format(atv.fim, 'dd/MM/yyyy HH:mm')}">até 01/12/2026 11:00</small>
                     </td>
                     <td th:text="${atv.cargaHorariaFormatada} + 'h'">2h</td>
-                    <td class="small">
-                        <div>
+                    <td>
+                        <div th:if="${!atv.esgotada}">
                             <strong th:text="${atv.vagasRestantes}">10</strong>
                             <span>restantes</span>
                         </div>
-                        <div class="text-muted" th:text="${atv.inscritos} + '/' + ${atv.vagas} + ' ocupadas'">0/10 ocupadas</div>
-                        <span th:if="${atv.esgotada}" class="badge bg-danger-subtle text-danger-emphasis">Esgotada</span>
-                        <span th:if="${atv.totalListaEspera > 0}" class="small text-muted d-block mt-1"
+                        <span th:if="${atv.esgotada}" class="ev-pill red">Esgotada</span>
+                        <small class="ev-cell-sub" th:text="${atv.inscritos} + '/' + ${atv.vagas} + ' ocupadas'">0/10 ocupadas</small>
+                        <span th:if="${atv.totalListaEspera > 0}" class="ev-pill blue mt-1"
                               th:text="${atv.totalListaEspera} + ' na fila'">0 na fila</span>
                     </td>
                     <td class="text-end">
-                        <span th:if="${evento.status.name() != 'PUBLICADO'}" class="badge bg-secondary">
+                        <span th:if="${evento.status.name() != 'PUBLICADO'}" class="ev-pill gray">
                             Inscrições encerradas
                         </span>
 
                         <div th:if="${evento.status.name() == 'PUBLICADO'}">
                             <div sec:authorize="hasRole('PARTICIPANTE')">
-                                <span th:if="${atv.inscritoUsuarioAtual}" class="badge bg-success">Inscrito</span>
+                                <span th:if="${atv.inscritoUsuarioAtual}" class="ev-pill green">Inscrito</span>
                                 <span th:if="${!atv.inscritoUsuarioAtual and atv.emListaEsperaUsuarioAtual}"
-                                      class="badge bg-info text-dark">Na lista de espera</span>
+                                      class="ev-pill blue">Na lista de espera</span>
                                 <form th:if="${!atv.inscritoUsuarioAtual and !atv.emListaEsperaUsuarioAtual and atv.esgotada}"
                                       th:action="@{/inscricoes/atividades/{id}/espera(id=${atv.id})}"
                                       method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-outline-warning text-dark btn-sm">Lista de espera</button>
+                                    <button type="submit" class="ev-btn tiny amber">Lista de espera</button>
                                 </form>
                                 <form th:if="${!atv.inscritoUsuarioAtual and !atv.esgotada}"
                                       th:action="@{/inscricoes/atividades/{id}(id=${atv.id})}"
                                       method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-eventif btn-sm">Inscrever-se</button>
+                                    <button type="submit" class="ev-btn tiny primary">Inscrever-se</button>
                                 </form>
                             </div>
 
                             <div sec:authorize="isAnonymous()">
-                                <span th:if="${atv.esgotada}" class="badge bg-danger">Sem vagas</span>
-                                <a th:if="${!atv.esgotada}" th:href="@{/login}" class="btn btn-outline-eventif btn-sm">
+                                <span th:if="${atv.esgotada}" class="ev-pill red">Sem vagas</span>
+                                <a th:if="${!atv.esgotada}" th:href="@{/login}" class="ev-btn tiny outline">
                                     Entre para se inscrever
                                 </a>
                             </div>
 
                             <div sec:authorize="isAuthenticated() and !hasRole('PARTICIPANTE')">
-                                <span class="text-muted small">Disponível para participantes</span>
+                                <span class="ev-cell-sub m-0">Disponível para participantes</span>
                             </div>
                         </div>
                     </td>
                 </tr>
                 </tbody>
             </table>
+        </div>
+
+        <div class="ev-table-foot" th:if="${!#lists.isEmpty(evento.atividades)}">
+            <span>As vagas são preenchidas por ordem de inscrição. Em atividades esgotadas, há fila automática.</span>
+            <a sec:authorize="hasRole('PARTICIPANTE')" th:href="@{/inscricoes}">
+                <span>Ver minhas inscrições</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
         </div>
     </section>
 </div>

@@ -27,3 +27,6 @@ Thumbs.db
 !.env.example
 application-local.properties
 application-secret.properties
+
+# Protótipo visual de referência (não versionar SPA)
+mock_front/
