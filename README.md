@@ -1,6 +1,6 @@
 # EventIF — Sistema de Gestão de Eventos Acadêmicos
 
-Aplicação web server-side construída para a disciplina **Tópicos em Java para a Web** (IFCE – Campus Fortaleza, Prof. Corneli Gomes Furtado Júnior) com foco na divulgação de eventos acadêmicos (semanas de curso, congressos e jornadas), gestão de atividades e vagas, registro de presença e emissão de certificados imprimíveis.
+Aplicação web server-side construída para a disciplina **Tópicos em Java para a Web** (IFCE – Campus Maracanaú, Prof. Corneli Gomes Furtado Júnior) com foco na divulgação de eventos acadêmicos (semanas de curso, congressos e jornadas), gestão de atividades e vagas, registro de presença e emissão de certificados imprimíveis.
 
 ---
 

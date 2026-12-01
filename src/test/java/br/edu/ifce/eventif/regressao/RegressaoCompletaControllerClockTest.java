@@ -250,7 +250,7 @@ class RegressaoCompletaControllerClockTest {
         Categoria cat = categoriaService.criar(new CategoriaForm("Regressao Certificado"));
 
         Evento evento = eventoService.criar(new EventoForm(
-            "Jornada Regressao Certificados", "Descricao", "Campus Fortaleza",
+            "Jornada Regressao Certificados", "Descricao", "Campus Maracanaú",
             LocalDate.of(2026, 12, 8), LocalDate.of(2026, 12, 8), cat.getId()
         ), org.getId());
         Atividade atividade = atividadeService.criar(evento.getId(), new AtividadeForm(

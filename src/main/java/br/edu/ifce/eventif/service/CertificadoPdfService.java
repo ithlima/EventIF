@@ -7,6 +7,7 @@ import com.lowagie.text.DocumentException;
 import com.lowagie.text.Element;
 import com.lowagie.text.Font;
 import com.lowagie.text.FontFactory;
+import com.lowagie.text.Image;
 import com.lowagie.text.PageSize;
 import com.lowagie.text.Paragraph;
 import com.lowagie.text.Phrase;
@@ -15,7 +16,10 @@ import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.time.format.DateTimeFormatter;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 /**
@@ -24,6 +28,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class CertificadoPdfService {
 
+    private static final String CAMINHO_LOGO_IFCE = "static/images/logo-ifce-maracanau.png";
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -35,14 +40,16 @@ public class CertificadoPdfService {
 
     public byte[] gerarPdf(CertificadoView certificado) {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        Document document = new Document(PageSize.A4.rotate(), 48, 48, 42, 42);
+        Document document = new Document(PageSize.A4.rotate(), 48, 48, 36, 36);
 
         try {
             PdfWriter.getInstance(document, baos);
             document.open();
 
+            adicionarLogoInstitucional(document);
+
             Font fonteSelo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, VERDE_IFCE);
-            Font fonteTitulo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 22, VERDE_IFCE);
+            Font fonteTitulo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 21, VERDE_IFCE);
             Font fonteCorpo = FontFactory.getFont(FontFactory.HELVETICA, 12, CINZA_TEXTO);
             Font fonteDestaque = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, CINZA_TEXTO);
             Font fonteCabecalhoTabela = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, VERDE_IFCE);
@@ -50,22 +57,22 @@ public class CertificadoPdfService {
             Font fonteRodape = FontFactory.getFont(FontFactory.HELVETICA, 9, CINZA_SUAVE);
 
             Paragraph selo = new Paragraph(
-                "Instituto Federal de Educação, Ciência e Tecnologia — EventIF",
+                "Instituto Federal de Educação, Ciência e Tecnologia do Ceará — Campus Maracanaú · EventIF",
                 fonteSelo
             );
             selo.setAlignment(Element.ALIGN_CENTER);
-            selo.setSpacingAfter(6);
+            selo.setSpacingAfter(4);
             document.add(selo);
 
             Paragraph titulo = new Paragraph("CERTIFICADO DE PARTICIPAÇÃO", fonteTitulo);
             titulo.setAlignment(Element.ALIGN_CENTER);
-            titulo.setSpacingAfter(18);
+            titulo.setSpacingAfter(12);
             document.add(titulo);
 
             Paragraph corpo = new Paragraph();
             corpo.setAlignment(Element.ALIGN_CENTER);
             corpo.setLeading(18);
-            corpo.setSpacingAfter(20);
+            corpo.setSpacingAfter(14);
             corpo.add(new Phrase("Certificamos que ", fonteCorpo));
             corpo.add(new Phrase(certificado.participanteNome(), fonteDestaque));
             corpo.add(new Phrase(" participou do evento ", fonteCorpo));
@@ -83,7 +90,7 @@ public class CertificadoPdfService {
 
             PdfPTable tabela = new PdfPTable(new float[]{4.2f, 1.5f, 2.8f, 1.3f});
             tabela.setWidthPercentage(100);
-            tabela.setSpacingAfter(20);
+            tabela.setSpacingAfter(14);
 
             adicionarCelulaCabecalho(tabela, "Atividade", fonteCabecalhoTabela, Element.ALIGN_LEFT);
             adicionarCelulaCabecalho(tabela, "Tipo", fonteCabecalhoTabela, Element.ALIGN_LEFT);
@@ -124,13 +131,27 @@ public class CertificadoPdfService {
             );
             rodape.setAlignment(Element.ALIGN_CENTER);
             document.add(rodape);
-        } catch (DocumentException ex) {
+        } catch (DocumentException | IOException ex) {
             throw new IllegalStateException("Falha ao gerar o arquivo PDF do certificado.", ex);
         } finally {
             document.close();
         }
 
         return baos.toByteArray();
+    }
+
+    private void adicionarLogoInstitucional(Document document) throws DocumentException, IOException {
+        ClassPathResource logoResource = new ClassPathResource(CAMINHO_LOGO_IFCE);
+        if (!logoResource.exists()) {
+            return;
+        }
+        try (InputStream stream = logoResource.getInputStream()) {
+            Image logo = Image.getInstance(stream.readAllBytes());
+            logo.scaleToFit(72f, 72f);
+            logo.setAlignment(Element.ALIGN_CENTER);
+            logo.setSpacingAfter(4f);
+            document.add(logo);
+        }
     }
 
     private void adicionarCelulaCabecalho(PdfPTable tabela, String texto, Font fonte, int alinhamento) {

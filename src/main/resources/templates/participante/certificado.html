@@ -29,12 +29,8 @@
 
     <article class="certificate certificado-box">
         <div class="ev-cert-inner">
-            <div class="ev-cert-seal" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>
-                </svg>
-            </div>
-            <div class="ev-cert-overline">Instituto Federal de Educação, Ciência e Tecnologia · EventIF</div>
+            <img th:src="@{/images/logo-ifce-maracanau.png}" alt="IFCE Campus Maracanaú" class="ev-cert-logo">
+            <div class="ev-cert-overline">Instituto Federal de Educação, Ciência e Tecnologia do Ceará · Campus Maracanaú · EventIF</div>
             <div class="ev-cert-rule" aria-hidden="true"></div>
             <h1>Certificado de Participação</h1>
             <p class="ev-cert-intro">Certificamos que</p>
@@ -42,7 +38,7 @@
 
             <p class="ev-cert-copy">
                 participou do evento <strong th:text="${certificado.eventoTitulo}">Evento Acadêmico</strong>,
-                realizado em <span th:text="${certificado.eventoLocal}">Campus Fortaleza</span>,
+                realizado em <span th:text="${certificado.eventoLocal}">Campus Maracanaú</span>,
                 no período de
                 <span th:text="${#temporals.format(certificado.eventoDataInicio, 'dd/MM/yyyy')}">01/12/2026</span>
                 a
@@ -84,7 +80,7 @@
 
             <div class="ev-cert-sign">
                 <span></span>
-                Coordenação de Extensão · IFCE Campus Fortaleza
+                Coordenação de Extensão · IFCE Campus Maracanaú
             </div>
 
             <div class="ev-cert-footer">

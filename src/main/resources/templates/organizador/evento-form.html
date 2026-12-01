@@ -56,7 +56,7 @@
                     <label for="local" class="form-label">Local</label>
                     <input type="text" id="local" th:field="*{local}" class="form-control"
                            th:classappend="${#fields.hasErrors('local')} ? ' is-invalid'"
-                           placeholder="Ex.: Auditório Central — Campus Fortaleza" required>
+                           placeholder="Ex.: Auditório Central — Campus Maracanaú" required>
                     <div class="invalid-feedback" th:if="${#fields.hasErrors('local')}" th:errors="*{local}"></div>
                 </div>
             </div>

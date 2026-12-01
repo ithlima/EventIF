@@ -135,8 +135,8 @@ public class DataInitializer implements ApplicationRunner {
 
         Evento eventoSemana = garantirEvento(
             EVENTO_SEMANA_TITULO,
-            "Encontro anual com palestras, minicursos e oficinas voltados para desenvolvimento de software, arquitetura web e inteligência artificial no IFCE Campus Fortaleza.",
-            "Auditório Central — IFCE Campus Fortaleza",
+            "Encontro anual com palestras, minicursos e oficinas voltados para desenvolvimento de software, arquitetura web e inteligência artificial no IFCE Campus Maracanaú.",
+            "Auditório Central — IFCE Campus Maracanaú",
             hoje.plusDays(20),
             hoje.plusDays(22),
             StatusEvento.PUBLICADO,
@@ -166,7 +166,7 @@ public class DataInitializer implements ApplicationRunner {
 
         Evento eventoSimposio = garantirEvento(
             EVENTO_SIMPOSIO_TITULO,
-            "Mostra de projetos de iniciação científica, extensão comunitária e oficinas práticas desenvolvidas por estudantes e docentes do Campus Fortaleza.",
+            "Mostra de projetos de iniciação científica, extensão comunitária e oficinas práticas desenvolvidas por estudantes e docentes do Campus Maracanaú.",
             "Bloco de Pesquisa e Extensão — Sala 204",
             hoje.plusDays(35),
             hoje.plusDays(36),
@@ -198,7 +198,7 @@ public class DataInitializer implements ApplicationRunner {
         Evento eventoJornada = garantirEvento(
             EVENTO_JORNADA_ENCERRADO_TITULO,
             "Edição encerrada dedicada a boas práticas de engenharia de software, testes automatizados e qualidade de código em sistemas acadêmicos.",
-            "Laboratório de Sistemas 01 — IFCE Fortaleza",
+            "Laboratório de Sistemas 01 — IFCE Campus Maracanaú",
             hoje.minusDays(15),
             hoje.minusDays(14),
             StatusEvento.ENCERRADO,
@@ -274,17 +274,42 @@ public class DataInitializer implements ApplicationRunner {
         Categoria categoria,
         Usuario organizador
     ) {
-        return eventoRepository.findByTituloIgnoreCase(titulo)
-            .orElseGet(() -> eventoRepository.save(new Evento(
-                titulo,
-                descricao,
-                local,
-                dataInicio,
-                dataFim,
-                status,
-                categoria,
-                organizador
-            )));
+        Evento existente = eventoRepository.findByTituloIgnoreCase(titulo).orElse(null);
+        if (existente != null) {
+            boolean alterado = false;
+            String descricaoAtualizada = atualizarTextoCampus(existente.getDescricao());
+            if (!descricaoAtualizada.equals(existente.getDescricao())) {
+                existente.setDescricao(descricaoAtualizada);
+                alterado = true;
+            }
+            String localAtualizado = atualizarTextoCampus(existente.getLocal());
+            if (!localAtualizado.equals(existente.getLocal())) {
+                existente.setLocal(localAtualizado);
+                alterado = true;
+            }
+            return alterado ? eventoRepository.save(existente) : existente;
+        }
+
+        return eventoRepository.save(new Evento(
+            titulo,
+            descricao,
+            local,
+            dataInicio,
+            dataFim,
+            status,
+            categoria,
+            organizador
+        ));
+    }
+
+    private String atualizarTextoCampus(String texto) {
+        if (texto == null) {
+            return null;
+        }
+        return texto
+            .replace("IFCE Campus Fortaleza", "IFCE Campus Maracanaú")
+            .replace("Campus Fortaleza", "Campus Maracanaú")
+            .replace("IFCE Fortaleza", "IFCE Campus Maracanaú");
     }
 
     private Atividade garantirAtividade(

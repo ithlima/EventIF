@@ -30,3 +30,7 @@ application-secret.properties
 
 # Protótipo visual de referência (não versionar SPA)
 mock_front/
+
+# Cópias brutas na raiz (servidas em static/images/)
+/Logo Institucional IFCE Maracanaú.png
+/ifce-maracanau-entrada.c4e59473.webp

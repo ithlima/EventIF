@@ -105,6 +105,23 @@ textarea:focus-visible {
     flex-shrink: 0;
 }
 
+.ev-brand-mark img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+}
+
+.ev-brand-campus {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #266544;
+    background-color: #eaf4ee;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
 .ev-navbar .navbar-toggler {
     border-color: var(--ev-line);
     color: var(--ev-fg);
@@ -1243,9 +1260,9 @@ textarea:focus-visible {
 /* Autenticação Split (T03) */
 .ev-auth-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    max-width: 880px;
-    min-height: 520px;
+    grid-template-columns: 1.05fr 1fr;
+    max-width: 920px;
+    min-height: 560px;
     margin: 1rem auto 0;
     background-color: #ffffff;
     border: 1px solid var(--ev-line);
@@ -1255,45 +1272,54 @@ textarea:focus-visible {
 }
 
 .ev-auth-aside {
-    background-color: #16442f;
+    background-color: #123f2f;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(12, 46, 32, 0.38) 0%,
+            rgba(12, 46, 32, 0.50) 44%,
+            rgba(9, 36, 25, 0.88) 76%,
+            rgba(7, 29, 20, 0.95) 100%
+        ),
+        url('/images/ifce-maracanau-entrada.webp');
+    background-position: center 36%;
+    background-size: cover;
+    background-repeat: no-repeat;
     color: #ffffff;
-    padding: 2.75rem 2.5rem;
+    padding: 2.15rem 2.25rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
+    justify-content: space-between;
     position: relative;
     overflow: hidden;
 }
 
-.ev-auth-aside::after {
-    content: "";
-    position: absolute;
-    right: -80px;
-    bottom: -120px;
-    width: 330px;
-    height: 330px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 30px rgba(255, 255, 255, 0.03),
-        0 0 0 70px rgba(255, 255, 255, 0.03);
-    pointer-events: none;
+.ev-auth-logo-badge {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+    padding: 0.5rem 0.8rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    position: relative;
+    z-index: 1;
 }
 
-.ev-auth-mark {
-    display: grid;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
-    background-color: rgba(255, 255, 255, 0.12);
-    color: #bfe1c7;
-    margin-bottom: 1.75rem;
+.ev-auth-logo-img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.ev-auth-copy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-top: auto;
 }
 
 .ev-auth-aside .ev-eyebrow {
-    color: #a6c9af;
+    color: #bfe8cd;
 }
 
 .ev-auth-aside h1 {
@@ -1301,15 +1327,16 @@ textarea:focus-visible {
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
-    margin: 0.85rem 0;
+    margin: 0.65rem 0 0.75rem;
     color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
 }
 
 .ev-auth-aside p {
     font-size: 0.9rem;
     line-height: 1.65;
-    color: #d1e0d5;
-    max-width: 310px;
+    color: #e4efe8;
+    max-width: 320px;
     margin: 0;
 }
 
@@ -1317,12 +1344,14 @@ textarea:focus-visible {
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    margin-top: auto;
-    padding-top: 2rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    width: 100%;
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.15em;
-    color: #b5d0bd;
+    color: #c5e0cd;
 }
 
 .ev-aside-rule {
@@ -1702,15 +1731,12 @@ textarea:focus-visible {
     position: relative;
 }
 
-.ev-cert-seal {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background-color: #eef6f0;
-    color: #2c6848;
-    border: 1px solid #cde2d3;
+.ev-cert-logo {
+    height: 78px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 0.5rem;
 }
 
 .ev-cert-overline {
@@ -1923,6 +1949,12 @@ textarea:focus-visible {
     color: var(--ev-primary);
 }
 
+.ev-footer-logo {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
 /* Responsividade */
 @media (max-width: 991px) {
     .ev-events-grid {
@@ -1965,6 +1997,9 @@ textarea:focus-visible {
 
     .ev-auth-aside {
         padding: 1.75rem;
+        min-height: 270px;
+        gap: 1.5rem;
+        background-position: center 35%;
     }
 
     .ev-auth-aside-foot {
@@ -2063,5 +2098,9 @@ textarea:focus-visible {
         margin: 4mm !important;
         padding: 14mm 18mm !important;
         border: 4px double #14532d !important;
+    }
+
+    .ev-cert-logo {
+        height: 64px !important;
     }
 }

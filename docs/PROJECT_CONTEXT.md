@@ -2,7 +2,7 @@
 
 ## 1. Visão Geral e Informações Acadêmicas
 - **Sistema:** EventIF — Sistema de Gestão de Eventos Acadêmicos.
-- **Disciplina:** Tópicos em Java para a Web — IFCE Campus Fortaleza (Prof. Corneli Gomes Furtado Júnior).
+- **Disciplina:** Tópicos em Java para a Web — IFCE Campus Maracanaú (Prof. Corneli Gomes Furtado Júnior).
 - **Fonte de verdade:** `docs/especificacao_oficial.pdf` (24/11/2026).
 - **Modalidade da equipe:** Trabalho **individual** (commits no repositório Git com tag `final` na entrega).
 - **Prazo de entrega:** **03/12/2026**.

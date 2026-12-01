@@ -192,7 +192,7 @@ class OrganizadorModuloEIdorControllerTest {
         Categoria cat = categoriaService.criar(new CategoriaForm("Extensao"));
 
         Evento evento = eventoService.criar(new EventoForm(
-            "Jornada IFCE", "Desc", "Fortaleza",
+            "Jornada IFCE", "Desc", "Maracanaú",
             LocalDate.of(2026, 12, 15), LocalDate.of(2026, 12, 16), cat.getId()
         ), org.getId());
         CustomUserDetails orgPrincipal = carregarPrincipal(org.getEmail());

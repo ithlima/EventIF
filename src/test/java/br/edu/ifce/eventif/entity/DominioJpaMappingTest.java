@@ -143,7 +143,7 @@ class DominioJpaMappingTest {
         Evento evento = entityManager.persist(new Evento(
             "Jornada Cientifica",
             "Apresentacoes de pesquisa",
-            "Campus Fortaleza",
+            "Campus Maracanaú",
             LocalDate.of(2026, 12, 10),
             LocalDate.of(2026, 12, 10),
             StatusEvento.PUBLICADO,

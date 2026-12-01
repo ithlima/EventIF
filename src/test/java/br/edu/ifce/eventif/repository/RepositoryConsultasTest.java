@@ -172,7 +172,7 @@ class RepositoryConsultasTest {
         Evento evento = eventoRepository.save(new Evento(
             "Congresso IFCE",
             "Descricao",
-            "Fortaleza",
+            "Maracanaú",
             LocalDate.of(2026, 12, 1),
             LocalDate.of(2026, 12, 2),
             StatusEvento.PUBLICADO,
