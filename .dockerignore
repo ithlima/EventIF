@@ -16,3 +16,9 @@ README.md
 mock_front/
 /Logo Institucional IFCE Maracanaú.png
 /ifce-maracanau-entrada.c4e59473.webp
+CLAUDE.md
+.agent/
+.agents/
+.gemini/
+.claude/
+.cursor/

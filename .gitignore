@@ -34,3 +34,13 @@ mock_front/
 # Cópias brutas na raiz (servidas em static/images/)
 /Logo Institucional IFCE Maracanaú.png
 /ifce-maracanau-entrada.c4e59473.webp
+
+# Agentes de IA e roteiros de prompts locais
+AGENTS.md
+CLAUDE.md
+EventIF_Antigravity_Prompts.md
+.agent/
+.agents/
+.gemini/
+.claude/
+.cursor/
