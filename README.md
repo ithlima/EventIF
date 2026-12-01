@@ -10,7 +10,6 @@ Trabalho desenvolvido na modalidade individual:
 
 - **Nome:** `João Íthalo de Almeida Lima`
 - **Matrícula:** `20241045050596`
-- **GitHub / E-mail:** `[PREENCHER GITHUB / E-MAIL]`
 
 ## Vídeo Explicativo
 
