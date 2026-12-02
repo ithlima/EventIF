@@ -13,7 +13,7 @@ Trabalho desenvolvido na modalidade individual:
 
 ## Vídeo Explicativo
 
-- **Link do vídeo (YouTube não listado ou Google Drive):** `https://drive.google.com/file/d/1psuc30cUmLu6Jphdbf1kBBOXHdq0u-2o/view?usp=sharing`
+- **Link do vídeo:** `[Video explicativo](https://youtu.be/MjRSb1Mr_Ag)`
 
 ---
 
